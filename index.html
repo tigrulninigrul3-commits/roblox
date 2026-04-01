@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revendică Robux</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #232527; /* Un fundal închis la culoare */
+            color: white;
+            text-align: center;
+            margin-top: 15vh;
+        }
+        .container {
+            background-color: #393b3d;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.5);
+            display: inline-block;
+            max-width: 400px;
+            width: 90%;
+        }
+        h1 {
+            color: #ffffff;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        p {
+            color: #b8b8b8;
+            margin-bottom: 25px;
+        }
+        input[type="text"] {
+            padding: 12px;
+            width: 80%;
+            margin-bottom: 20px;
+            border: 1px solid #555;
+            border-radius: 8px;
+            background-color: #111214;
+            color: white;
+            font-size: 16px;
+        }
+        button {
+            padding: 12px 24px;
+            background-color: #00b06f; /* Verde specific pentru butoanele de confirmare */
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #008f5a;
+        }
+        #mesaj-farsa {
+            display: none;
+            color: #ff4d4d;
+            font-size: 26px;
+            font-weight: bold;
+            margin-top: 20px;
+            animation: tremura 0.5s ease-in-out infinite alternate;
+        }
+
+        /* O mică animație pentru textul farsei */
+        @keyframes tremura {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="cutie-principala">
+        <h1 id="titlu">Robux Generat!</h1>
+        <p id="descriere">Scrie-ți numele de utilizator pentru a primi cei 50 de Robux.</p>
+        
+        <input type="text" id="nume-utilizator" placeholder="Numele tău de Roblox">
+        <br>
+        <button id="buton-revendica" onclick="declanseazaFarsa()">Revendică 50 Robux</button>
+
+        <div id="mesaj-farsa">
+            Te-am păcălit! Ha ha ha ha! 🤡
+        </div>
+    </div>
+
+    <script>
+        function declanseazaFarsa() {
+            var nume = document.getElementById("nume-utilizator").value;
+            
+            // Verificăm dacă a scris ceva în casetă
+            if (nume.trim() === "") {
+                alert("Hei! Trebuie să scrii un nume mai întâi!");
+                return;
+            }
+
+            // Ascundem elementele inițiale
+            document.getElementById("titlu").style.display = "none";
+            document.getElementById("descriere").style.display = "none";
+            document.getElementById("nume-utilizator").style.display = "none";
+            document.getElementById("buton-revendica").style.display = "none";
+            
+            // Afișăm mesajul amuzant
+            var mesaj = document.getElementById("mesaj-farsa");
+            mesaj.innerHTML = "Te-am păcălit, " + nume + "! Ha ha ha ha! 🤡";
+            mesaj.style.display = "block";
+        }
+    </script>
+
+</body>
+</html>
